@@ -11,6 +11,8 @@ TRIGGER_DISTANCE = 300
 motor_1.set_velocity(MOTOR_SPEED, PERCENT)
 motor_2.set_velocity(MOTOR_SPEED, PERCENT)
 motor_3.set_velocity(MOTOR_SPEED, PERCENT)
+motor_4.set_velocity(MOTOR_SPEED, PERCENT)
+motor_5.set_velocity(MOTOR_SPEED, PERCENT)
 
 # Release a bolt, then close its gate
 def play_note(motor):
@@ -21,8 +23,8 @@ def play_note(motor):
 # Wait for a hand or object in front of the Distance Sensor
 while True:
     hand_detected = (
-        distance_4.is_object_detected()
-        and distance_4.object_distance(MM) < TRIGGER_DISTANCE
+        distance_6.is_object_detected()
+        and distance_6.object_distance(MM) < TRIGGER_DISTANCE
     )
 
     if hand_detected:
@@ -30,7 +32,7 @@ while True:
 
     wait(0.03, SECONDS)
 
-# Play three notes sequentially
+# Play five notes sequentially
 play_note(motor_1)
 wait(NOTE_DELAY, SECONDS)
 
@@ -38,10 +40,18 @@ play_note(motor_2)
 wait(NOTE_DELAY, SECONDS)
 
 play_note(motor_3)
+wait(NOTE_DELAY, SECONDS)
+
+play_note(motor_4)
+wait(NOTE_DELAY, SECONDS)
+
+play_note(motor_5)
 
 # Finished
 motor_1.stop()
 motor_2.stop()
 motor_3.stop()
+motor_4.stop()
+motor_5.stop()
 
 brain.screen.print("Song complete")
