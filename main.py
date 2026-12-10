@@ -1,11 +1,17 @@
-# VEX IQ (2nd gen) Xylophone Robot
-# Paste below "# Begin project code"
-# Devices must already be configured in VEXcode.
+from vex import *
 
-GATE_ANGLE = 45
-MOTOR_SPEED = 30
-NOTE_DELAY = 0.5
-TRIGGER_DISTANCE = 300
+# Brain and Motor configuration (Ports 1-5)
+brain = Brain()
+motor_1 = Motor(Ports.PORT1)
+motor_2 = Motor(Ports.PORT2)
+motor_3 = Motor(Ports.PORT3)
+motor_4 = Motor(Ports.PORT4)
+motor_5 = Motor(Ports.PORT5)
+
+# Begin project code
+GATE_ANGLE = 90
+MOTOR_SPEED = 150
+NOTE_DELAY = 0.1
 
 # Set motor speeds
 motor_1.set_velocity(MOTOR_SPEED, PERCENT)
@@ -17,20 +23,13 @@ motor_5.set_velocity(MOTOR_SPEED, PERCENT)
 # Release a bolt, then close its gate
 def play_note(motor):
     motor.spin_for(FORWARD, GATE_ANGLE, DEGREES)
-    wait(0.4, SECONDS)
-    motor.spin_for(REVERSE, GATE_ANGLE, DEGREES)
+    #wait(0.4, SECONDS)
+    #motor.spin_for(REVERSE, GATE_ANGLE, DEGREES)
 
-# Wait for a hand or object in front of the Distance Sensor
-while True:
-    hand_detected = (
-        distance_6.is_object_detected()
-        and distance_6.object_distance(MM) < TRIGGER_DISTANCE
-    )
-
-    if hand_detected:
-        break
-
-    wait(0.03, SECONDS)
+# Brief countdown after pressing Run so your hands are out of the way
+brain.screen.print("Starting in 2s...")
+wait(2, SECONDS)
+brain.screen.clear_screen()
 
 # Play five notes sequentially
 play_note(motor_1)
@@ -54,4 +53,4 @@ motor_3.stop()
 motor_4.stop()
 motor_5.stop()
 
-brain.screen.print("Song complete")
+brain.screen.print("Test complete")
