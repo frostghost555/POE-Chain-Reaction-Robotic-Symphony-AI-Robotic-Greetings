@@ -1,27 +1,20 @@
 from vex import *
 
-# Brain, Motor (Ports 1-5), and Distance Sensor (Port 6) configuration
 brain = Brain()
-motor_1 = Motor(Ports.PORT1)
 motor_2 = Motor(Ports.PORT2)
 motor_3 = Motor(Ports.PORT3)
 motor_4 = Motor(Ports.PORT4)
-motor_5 = Motor(Ports.PORT5)
 distance_6 = Distance(Ports.PORT6)
 
-# Begin project code
 GATE_ANGLE = 90
 MOTOR_SPEED = 150
 TRIGGER_DISTANCE = 150
 
-# Set motor speeds
-motor_1.set_velocity(MOTOR_SPEED, PERCENT)
 motor_2.set_velocity(MOTOR_SPEED, PERCENT)
 motor_3.set_velocity(MOTOR_SPEED, PERCENT)
 motor_4.set_velocity(MOTOR_SPEED, PERCENT)
-motor_5.set_velocity(MOTOR_SPEED, PERCENT)
 
-# Open gate to drop 1 part, then quickly close to catch the next stacked part
+# Open gate to drop 1 marble, then quickly close to catch the next stacked marble
 def play_note(motor):
     motor.spin_for(FORWARD, GATE_ANGLE, DEGREES)
     wait(0.12, SECONDS)
@@ -40,36 +33,34 @@ while True:
 brain.screen.clear_screen()
 brain.screen.print("Playing...")
 
-# Sequence: 1 - 4 - 4 - 5 - 4 - 3 - 2 - 2
-play_note(motor_1)   # We (1)
+# motor sequence for "We Wish you a Merry Christmas"
+play_note(motor_4)   # We 
 wait(0.3, SECONDS)
 
-play_note(motor_4)   # wish (4)
+play_note(motor_3)   # wish 
 wait(0.3, SECONDS)
 
-play_note(motor_4)   # you (4)
+play_note(motor_3)   # you 
 wait(0.1, SECONDS)
 
-play_note(motor_5)   # a (5)
+play_note(motor_2)   # a 
 wait(0.1, SECONDS)
 
-play_note(motor_4)   # Mer- (4)
+play_note(motor_3)   # Mer-
 wait(0.1, SECONDS)
 
-play_note(motor_3)   # -ry (3)
+play_note(motor_3)   # -ry 
 wait(0.1, SECONDS)
 
-play_note(motor_2)   # Christ- (2)
+play_note(motor_4)   # Christ- 
 wait(0.3, SECONDS)
 
-play_note(motor_2)   # -mas (2)
+play_note(motor_4)   # -mas 
 
 # Finished
-motor_1.stop()
 motor_2.stop()
 motor_3.stop()
 motor_4.stop()
-motor_5.stop()
 
 brain.screen.clear_screen()
 brain.screen.print("Song complete")
